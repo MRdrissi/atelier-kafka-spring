@@ -1,0 +1,25 @@
+@api = http://localhost:8081
+
+### Publication initiale
+POST {{api}}/commandes
+Content-Type: application/json
+
+{"id":"1","produit":"PC Portable","quantite":10}
+
+### Deuxième clé
+POST {{api}}/commandes
+Content-Type: application/json
+
+{"id":"2","produit":"Clavier","quantite":2}
+
+### Même clé que la première commande
+POST {{api}}/commandes
+Content-Type: application/json
+
+{"id":"1","produit":"PC Portable","quantite":12}
+
+### Rejet avant publication (HTTP 400)
+POST {{api}}/commandes
+Content-Type: application/json
+
+{"id":"3","produit":"Ecran","quantite":0}
